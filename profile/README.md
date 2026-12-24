@@ -13,10 +13,10 @@ The Amplified Engineer builds a pragmatic toolset for software engineers that us
 
 | Repo | What it does |
 |---|---|
-| [playbook](https://github.com/amplifiedengineer/playbook) | The Claude Code plugin, the `playbook` binary, the `pbtop` cost dashboard and the docs. |
-| [aetop](https://github.com/amplifiedengineer/aetop) | A terminal dashboard of Claude Code and Codex token use and cost. |
+| [playbook](https://github.com/amplifiedengineer/playbook) | The Claude Code plugin, the `playbook` binary and the docs. |
+| [aetop](https://github.com/amplifiedengineer/aetop) | A terminal dashboard of Claude Code and Codex token use, cost and plan limits. It replaces `pbtop`. |
 | [marketplace](https://github.com/amplifiedengineer/marketplace) | The Claude Code plugin marketplace that lists the playbook plugin. |
-| [homebrew-tap](https://github.com/amplifiedengineer/homebrew-tap) | Homebrew formulas for `playbook`, `pbtop` and `aetop`. |
+| [homebrew-tap](https://github.com/amplifiedengineer/homebrew-tap) | Homebrew formulas for `playbook` and `aetop`. |
 | [nix](https://github.com/amplifiedengineer/nix) | Nix flake for `playbook` and `pbtop`. |
 
 ## Install Playbook
