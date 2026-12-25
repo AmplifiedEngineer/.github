@@ -11,19 +11,19 @@
 name: Commit Lint
 
 on:
-  pull_request:
-    types: [opened, edited, synchronize, reopened]
-  # The merge queue needs this check to report on its own ref. The title was
-  # already checked on the pull request, so the step below skips here.
-  merge_group:
+  workflow_call:
 
 permissions: {}
 
 jobs:
   commitlint:
+    name: commitlint
     runs-on: ubuntu-latest
+    concurrency:
+      group: commitlint-${{ github.run_id }}
+      cancel-in-progress: false
     permissions:
-      pull-requests: read
+      pull-requests: read # reads the title
     steps:
       - uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
         with:
@@ -34,7 +34,6 @@ jobs:
             objects.githubusercontent.com:443
 
       - name: Validate PR title (Conventional Commits)
-        if: github.event_name == 'pull_request'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
