@@ -1,4 +1,14 @@
-# Dependabot version updates are off. GitHub security updates and alerts
-# still run without an entry here.
-
 version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
