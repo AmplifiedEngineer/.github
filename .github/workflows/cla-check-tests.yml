@@ -4,23 +4,18 @@ name: cla-check-tests
 # Runs the offline tests for scripts/cla-check.sh, the script behind the CLA and
 # DCO checks. The tests build throwaway git repositories and need no network.
 on:
-  pull_request:
-    paths:
-      - scripts/cla-check.sh
-      - scripts/cla-check.test.sh
-      - .github/workflows/cla-check-tests.yml
+  workflow_call:
 
 permissions: {}
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   cla-check-tests:
     name: cla-check-tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: cla-check-tests-${{ github.run_id }}
+      cancel-in-progress: false
     permissions:
       contents: read # check out the repository
     steps:
